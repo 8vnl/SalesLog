@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sales Logger</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="data:application/manifest+json,{}">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Sales Logger</h1>
+            <div class="time-display" id="currentTime"></div>
+        </header>
+
+        <main class="app-main">
+            <!-- Add navigation to report page -->
+            <div class="navigation-links">
+                <a href="/report" class="btn-secondary">Lihat Laporan</a>
+            </div>
+
+            <section class="sales-form">
+                <form id="saleForm">
+                    <div class="form-group">
+                        <label for="orderDate">Tanggal Pesanan</label>
+                        <input type="date" id="orderDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="menuItem">Menu Item</label>
+                        <select id="menuItem" required>
+                            <option value="">Pilih Menu</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quantity">Jumlah</label>
+                            <input type="number" id="quantity" min="1" value="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tambahan</label>
+                        <div id="optionsContainer" class="options-grid"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalCharge">Biaya Tambahan (Rp) *kalau ada</label>
+                        <input type="number" id="additionalCharge" min="0" step="500" placeholder="Masukkan biaya tambahan">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalChargeNotes">Catatan Biaya Tambahan</label>
+                        <input type="text" id="additionalChargeNotes" placeholder="Contoh: Keju tambahan, dll">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Catatan Umum</label>
+                        <textarea id="notes" placeholder="Permintaan khusus..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Catat Pesanan</button>
+                </form>
+            </section>
+
+            <section class="sales-summary">
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="card-value" id="totalSales">0</div>
+                        <div class="card-label">Item</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-value" id="totalRevenue">Rp0</div>
+                        <div class="card-label">Pendapatan</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-value" id="totalTransactions">0</div>
+                        <div class="card-label">Pesanan</div>
+                    </div>
+                </div>
+
+                <div class="recent-sales">
+                    <h3>Pesanan Terbaru</h3>
+                    <div id="salesHistory" class="sales-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

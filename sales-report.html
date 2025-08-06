@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Laporan Penjualan</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="data:application/manifest+json,{}">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Laporan Penjualan</h1>
+            <div class="time-display" id="currentTime"></div>
+        </header>
+
+        <main class="app-main">
+            <!-- Back button to main page -->
+            <div class="navigation-links">
+                <a href="/" class="btn-secondary">← Kembali</a>
+            </div>
+
+            <section class="report-form">
+                <form id="reportForm">
+                    <div class="form-group">
+                        <label for="reportDate">Tanggal</label>
+                        <input type="date" id="reportDate" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Tampilkan Laporan</button>
+                </form>
+            </section>
+
+            <section class="sales-report" id="salesReportSection" style="display: none;">
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="card-value" id="reportTotalItems">0</div>
+                        <div class="card-label">Total Item</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-value" id="reportTotalRevenue">Rp0</div>
+                        <div class="card-label">Total Pendapatan</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-value" id="reportTotalOrders">0</div>
+                        <div class="card-label">Total Pesanan</div>
+                    </div>
+                </div>
+
+                <div class="report-details">
+                    <h3>Detail Penjualan per Menu</h3>
+                    <div id="menuSalesDetails" class="menu-details-list"></div>
+                </div>
+
+                <div class="report-details">
+                    <h3>Riwayat Penjualan</h3>
+                    <div id="reportSalesHistory" class="sales-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="report.js"></script>
+</body>
+</html>
